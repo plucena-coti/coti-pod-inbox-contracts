@@ -104,7 +104,7 @@ contract InboxBase is IInbox, InboxFeeManager {
         requestId = _sendTwoWayMessage(
             targetChainId, targetContract, methodCall, callbackSelector, errorSelector, targetFeeGas, callerFeeGas
         );
-        priceOracle.fetchPrices();
+        priceOracle.refreshCache();
     }
 
     /// @inheritdoc IInbox
@@ -117,7 +117,7 @@ contract InboxBase is IInbox, InboxFeeManager {
         uint256 dataSize = abi.encode(methodCall).length;
         uint256 targetFeeGas = validateAndPrepareOneWayFees(dataSize, msg.value);
         requestId = _sendOneWayMessage(targetChainId, targetContract, methodCall, errorSelector, bytes32(0), targetFeeGas, 0);
-        priceOracle.fetchPrices();
+        priceOracle.refreshCache();
     }
 
     /// @inheritdoc IInbox
